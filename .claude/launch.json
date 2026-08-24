@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "_note": "P1 스캐폴딩(electron-vite) 이후 동작. 현재는 코드 0 상태의 플레이스홀더.",
+  "configurations": [
+    {
+      "name": "meetNoteAI-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173
+    }
+  ]
+}

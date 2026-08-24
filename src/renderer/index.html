@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSP 는 P5 하드닝에서 main 프로세스 session.onHeadersReceived 로 적용(로컬 mock 이므로 P1 은 생략).
+         meta 로 script-src 'self' 를 걸면 dev 의 React Fast Refresh 인라인 프리앰블이 막혀 화면이 비어버린다. -->
+    <title>meetNoteAI</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "meetnoteai",
+  "version": "0.1.0",
+  "description": "회의 녹음 → 실시간 키워드/액션 분석 → AI 기획안 생성 데스크탑 앱 (P3: 로컬 Whisper STT + Claude 분석/생성)",
+  "main": "./out/main/index.js",
+  "author": "meetNoteAI",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "dist": "electron-vite build && electron-builder --win --dir"
+  },
+  "build": {
+    "appId": "camp.isens.meetnoteai",
+    "productName": "meetNoteAI",
+    "directories": { "output": "dist" },
+    "files": ["out/**", "package.json"],
+    "asarUnpack": ["**/*.node"],
+    "npmRebuild": false,
+    "win": { "target": ["dir"] }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.120.0",
+    "better-sqlite3": "^11.8.1"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "@huggingface/transformers": "^4.2.0",
+    "electron-builder": "^24.13.3",
+    "marked": "^12.0.2",
+    "vitest": "^2.1.9",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^31.7.6",
+    "electron-vite": "^2.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.11",
+    "zustand": "^4.5.5"
+  }
+}

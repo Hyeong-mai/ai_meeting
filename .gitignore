@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+*.local
+.DS_Store
+# 로컬 DB·오디오·녹음물(민감정보, D-005) — 절대 커밋 금지
+*.db
+*.db-wal
+*.db-shm
+*.wav
+*.opus
+recordings/

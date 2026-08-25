@@ -104,6 +104,15 @@ function emit(channel: string, payload: unknown): void {
 app.whenReady().then(() => {
   registerAppProtocol()
 
+  // 권한 자동 승인: 마이크·시스템오디오는 회의 캡처의 핵심 기능이라 프롬프트 없이 허용한다.
+  // 그 외(지오로케이션·알림 등)는 거부 — local-first, 불필요 권한 차단(D-005).
+  // 'media'=Chromium getUserMedia(마이크/카메라) · 'display-capture'=getDisplayMedia(시스템 오디오 loopback).
+  const ALLOWED_PERMISSIONS = new Set(['media', 'audioCapture', 'videoCapture', 'display-capture'])
+  session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) => {
+    callback(ALLOWED_PERMISSIONS.has(permission))
+  })
+  session.defaultSession.setPermissionCheckHandler((_wc, permission) => ALLOWED_PERMISSIONS.has(permission))
+
   // 시스템 오디오 loopback (PRD MVP #1 — 온라인 회의 상대방 목소리, Windows WASAPI).
   // renderer 의 getDisplayMedia({audio:true,video:true}) 를 피커 없이 승인하고 audio='loopback' 을 붙인다.
   // renderer 는 video 트랙을 즉시 stop 하고 오디오만 사용한다(화면은 캡처·저장하지 않음).
